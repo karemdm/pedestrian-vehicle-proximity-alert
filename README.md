@@ -102,13 +102,10 @@ the repository and needs no YOLO download: pass `--model weights/yolo26m.pt`. Se
 
 ## Results
 
-Example outputs produced by this project (re-encoded to H.264, 1280×720, no audio). The Abbey Road video was
-re-rendered with the current code. Compared with the earlier render it is identical except for one frame (frame 550 of
-900), where a false alert is no longer raised: a person on the pavement whose feet overlap the car box in 2D, because
-the vehicle depth is now sampled inside the box. In both renders 374 of 900 frames have an alert and there are 17 alert
-groups. The Shinjuku video was produced with the earlier code (before the vehicle-depth and occupant changes described
-below) and was not re-rendered, so people standing in front of or inside a vehicle may be alerted in it; re-running the
-commands gives the current behaviour.
+Example outputs produced by this project (re-encoded to H.264, 1280×720, no audio). In the Abbey Road video 374 of
+900 frames have an alert, in 17 alert groups. The Shinjuku video was rendered without the in-box vehicle depth and the
+occupant filter described below, so people standing in front of or inside a vehicle may be alerted in it; running the
+commands applies both.
 
 | File | Content |
 |---|---|

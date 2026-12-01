@@ -12,8 +12,7 @@
 
 1. **Automatic**: the default `--model yolo26x.pt` is an official Ultralytics model name. If the file is not found,
    Ultralytics downloads it on first run into the current working directory (internet access required).
-2. **Manual**: download it from the assets of this repository's GitHub release, place it e.g. in this folder and pass
-   the path: `--model weights/yolo26x.pt`.
+2. **Manual**: download `yolo26x.pt` from the official Ultralytics assets, place it e.g. in this folder and pass the path: `--model weights/yolo26x.pt`.
 
 ## Usage
 
@@ -24,7 +23,7 @@ proximity-alert -i input.mp4 -o outputs/result.mp4
 # lighter shipped model
 proximity-alert -i input.mp4 -o outputs/result.mp4 --model weights/yolo26m.pt
 
-# yolo26x.pt downloaded manually from the GitHub release into this folder
+# yolo26x.pt downloaded manually into this folder
 proximity-alert -i input.mp4 -o outputs/result.mp4 --model weights/yolo26x.pt
 ```
 

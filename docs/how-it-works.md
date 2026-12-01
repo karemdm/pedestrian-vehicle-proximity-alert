@@ -36,7 +36,7 @@ Depth Anything V2 Small (`depth-anything/Depth-Anything-V2-Small-hf`) is run via
 depth* (disparity-like: larger = nearer). The pipeline's `depth` output `d` is that
 prediction resized to the frame size and min-max scaled to an 8-bit image
 (0 = farthest, 255 = nearest surface of the frame). It is then normalized again and
-**inverted**, as in the original prototype:
+**inverted**:
 
 ```
 z = 1 - (d - min(d)) / (max(d) - min(d))      (z = 1 everywhere if max - min <= 1e-5)
@@ -123,8 +123,7 @@ the person box height (at least 10 px).
 
 Depth-map exception: if the frame's depth map is constant (`max - min ≤ 1e-5` after normalisation, e.g. a black
 frame) there is no depth evidence. `z` would be 1 everywhere and every 2D-gated pair would pass, so the frame is
-skipped for proximity: nobody is close in it, the sliding windows get no sample, and a warning is logged once. The
-8-bit depth input and the float `z` output are unchanged.
+skipped for proximity: nobody is close in it, the sliding windows get no sample, and a warning is logged once.
 
 A pedestrian is *currently close* if any vehicle passes both gates. The smallest
 `Δz` among vehicles passing the 2D gate is shown as `Delta Z`.

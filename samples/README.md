@@ -15,4 +15,4 @@ proximity-alert -i samples/abbey_road_25s.mp4 -o outputs/abbey_road.mp4 --model 
 Captured from the public Abbey Road crossing live webcam on YouTube: https://www.youtube.com/watch?v=zMCea32gpmg
 
 People appear in a public space. The clip is included only to demonstrate the tool; if you appear in it and want it
-removed, please open an issue.
+removed, please please open an issue.

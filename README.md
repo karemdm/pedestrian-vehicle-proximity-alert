@@ -102,10 +102,9 @@ the repository and needs no YOLO download: pass `--model weights/yolo26m.pt`. Se
 
 ## Results
 
-Example outputs produced by this project (re-encoded to H.264, 1280×720, no audio). In the Abbey Road video 374 of
-900 frames have an alert, in 17 alert groups. The Shinjuku video was rendered without the in-box vehicle depth and the
-occupant filter described below, so people standing in front of or inside a vehicle may be alerted in it; running the
-commands applies both.
+Example outputs produced by this project (H.264, 1280×720, no audio). In the Abbey Road video 374 of 900 frames have
+an alert, in 17 alert groups. The Shinjuku video was rendered without the in-box vehicle depth and the occupant filter,
+so people standing in front of or inside a vehicle may be alerted in it.
 
 | File | Content |
 |---|---|
@@ -113,7 +112,7 @@ commands applies both.
 | [`results/shinjuku_proximity.mp4`](results/shinjuku_proximity.mp4) | Night-time intersection (60 s): pedestrians crossing near cars (many of them taxis) and trucks, with alert states and the depth picture-in-picture. |
 
 The 60 s Abbey Road clip is not included in the repository. To try the same command on the shipped 25 s sample clip
-in [`samples/`](samples/README.md) (the output will differ from the video above):
+in [`samples/`](samples/README.md) (the output differs from the video above):
 
 ```bash
 proximity-alert -i samples/abbey_road_25s.mp4 -o outputs/abbey_road.mp4 --model weights/yolo26m.pt --frame-step 2
@@ -256,13 +255,12 @@ requirements plus `src` on the path, e.g. after `pip install -e .` or with `PYTH
 
 ## Limitations
 
-- **Research prototype, not a certified safety system.** It must not be used to make safety-critical decisions.
+- **Not a certified safety system.** It must not be used to make safety-critical decisions.
 - **Monocular relative depth, not metric.** Depth Anything V2 predicts relative depth; no distance in meters is computed.
 - **Per-frame min-max normalization.** The depth range changes with scene content (sky, far background, a large
   vehicle close to the camera), so `--depth-threshold` is scene-dependent and the same physical gap can give
   different `Δz` in different frames.
-- **Depth convention.** Depth Anything V2 outputs relative *inverse* depth (higher = nearer); the map is inverted as in
-  the original prototype, so `z = 0` is the nearest and `z = 1` the farthest surface of the frame. `z` is 8-bit
+- **Depth convention.** Depth Anything V2 outputs relative *inverse* depth (higher = nearer); the map is inverted, so `z = 0` is the nearest and `z = 1` the farthest surface of the frame. `z` is 8-bit
   quantized and not linear in distance (a given `Δz` is a smaller metric gap near the camera than far away). The gates
   use `|Δz|`, which the inversion does not change.
 - **2D gate in image space.** The radius scales with the person's box height, which is only a rough perspective proxy;

@@ -12,4 +12,4 @@ Annotated videos produced by this project.
 - `docs/assets/demo.gif`: 6 s demo (720×406, 10 FPS) made from the same Shinjuku footage as `shinjuku_proximity.mp4`.
 
 People appear in public spaces; the outputs are shown only to illustrate the method.
-If you appear in a video and want it removed, please please open an issue.
+If you appear in a video and want it removed, please open an issue.
